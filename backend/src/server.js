@@ -13,6 +13,12 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 }
 
 const app = express();
+app.get('/', (_req, res) => {
+  res.json({
+    message: 'Welcome to Coastal Ferry Booking System API',
+    status: 'running'
+  });
+});
 app.use(helmet());
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '20kb' }));
